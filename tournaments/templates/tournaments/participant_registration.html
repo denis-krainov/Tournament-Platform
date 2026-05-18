@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="card">
+    <h1>Реєстрація учасників</h1>
+    <p class="meta">Якщо email вже існує, запис учасника буде оновлено та прив'язано до обраного турніру.</p>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button class="btn" type="submit">Зареєструвати</button>
+    </form>
+</div>
+{% endblock %}

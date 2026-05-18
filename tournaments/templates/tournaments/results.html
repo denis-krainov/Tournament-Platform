@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="card">
+    <h1>Результати: {{ tournament.name }}</h1>
+    <p class="meta">Тільки матчі, для яких вже визначено переможця.</p>
+</div>
+
+<div class="card">
+    <table>
+        <thead>
+            <tr>
+                <th>Раунд</th>
+                <th>Матч</th>
+                <th>Переможець</th>
+                <th>Рахунок</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for match in results %}
+            <tr>
+                <td>{{ match.round_number }}</td>
+                <td>{{ match.participant1|default:'TBD' }} vs {{ match.participant2|default:'TBD' }}</td>
+                <td>{{ match.winner }}</td>
+                <td>{{ match.score_text|default:'-' }}</td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="4">Поки немає заповнених результатів.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

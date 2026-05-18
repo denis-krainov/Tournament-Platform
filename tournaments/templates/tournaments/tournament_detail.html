@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="card">
+    <h1>{{ tournament.name }}</h1>
+    <p>{{ tournament.description }}</p>
+    <p class="meta">Локація: {{ tournament.location|default:'не вказано' }} | {{ tournament.start_date }} - {{ tournament.end_date }}</p>
+    <a class="btn" href="{% url 'tournaments:bracket' tournament.pk %}">Сітка боїв</a>
+    <a class="btn alt" href="{% url 'tournaments:results' tournament.pk %}">Результати</a>
+</div>
+
+<div class="grid">
+    <div class="card">
+        <h2>Учасники</h2>
+        <ul>
+            {% for registration in registrations %}
+            <li>
+                {{ registration.participant.full_name }}
+                {% if registration.participant.team_name %}({{ registration.participant.team_name }}){% endif %}
+            </li>
+            {% empty %}
+            <li>Наразі учасників не зареєстровано.</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <div class="card">
+        <h2>Матчі</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Раунд</th>
+                    <th>Бій</th>
+                    <th>Переможець</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for match in matches %}
+                <tr>
+                    <td>{{ match.round_number }}</td>
+                    <td>{{ match.participant1|default:'TBD' }} vs {{ match.participant2|default:'TBD' }}</td>
+                    <td>{{ match.winner|default:'-' }}</td>
+                    <td><a href="{% url 'tournaments:match_result' match.pk %}">Оновити</a></td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="4">Матчів ще не створено.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

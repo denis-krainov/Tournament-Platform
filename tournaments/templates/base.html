@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tournament Platform</title>
+    <style>
+        :root {
+            --bg: #f5f3ef;
+            --paper: #fffdf9;
+            --ink: #1f2937;
+            --accent: #b45309;
+            --accent-soft: #fde68a;
+            --line: #e5dccf;
+            --ok: #166534;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+            background:
+                radial-gradient(circle at 15% 20%, #f9e3c1 0, #f5f3ef 30%),
+                radial-gradient(circle at 85% 10%, #dbeafe 0, #f5f3ef 35%),
+                var(--bg);
+            color: var(--ink);
+        }
+        header {
+            padding: 1rem 1.5rem;
+            border-bottom: 2px solid var(--line);
+            background: linear-gradient(90deg, #fff9f0, #fef3c7);
+        }
+        .brand {
+            font-size: 1.35rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+        nav {
+            margin-top: 0.5rem;
+            display: flex;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+        }
+        nav a {
+            text-decoration: none;
+            color: #111827;
+            padding: 0.35rem 0.65rem;
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            background: var(--paper);
+        }
+        main {
+            max-width: 1060px;
+            margin: 1.2rem auto 2rem;
+            padding: 0 1rem;
+        }
+        .card {
+            background: var(--paper);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 1rem;
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.04);
+            margin-bottom: 1rem;
+        }
+        h1, h2, h3 { margin-top: 0; }
+        .grid {
+            display: grid;
+            gap: 1rem;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        }
+        .btn {
+            display: inline-block;
+            border: 0;
+            border-radius: 10px;
+            padding: 0.5rem 0.8rem;
+            background: var(--accent);
+            color: #fff;
+            text-decoration: none;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        .btn.alt {
+            background: #111827;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            text-align: left;
+            border-bottom: 1px solid var(--line);
+            padding: 0.5rem 0.35rem;
+        }
+        ul { margin-top: 0.4rem; }
+        .message {
+            border: 1px solid #bbf7d0;
+            background: #f0fdf4;
+            color: var(--ok);
+            padding: 0.6rem 0.8rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+        }
+        .meta {
+            font-size: 0.9rem;
+            color: #4b5563;
+        }
+        @media (max-width: 640px) {
+            header { padding: 0.8rem 1rem; }
+            .brand { font-size: 1.15rem; }
+            .btn { width: 100%; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+<header>
+    <div class="brand">Tournament Platform</div>
+    <nav>
+        <a href="{% url 'tournaments:list' %}">Турніри</a>
+        <a href="{% url 'tournaments:registration' %}">Реєстрація учасників</a>
+        <a href="/admin/">Адмінка</a>
+    </nav>
+</header>
+<main>
+    {% if messages %}
+        {% for message in messages %}
+            <div class="message">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+
+    {% block content %}{% endblock %}
+</main>
+</body>
+</html>

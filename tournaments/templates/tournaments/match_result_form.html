@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="card">
+    <h1>Внесення результату</h1>
+    <p><strong>Матч:</strong> {{ object.participant1|default:'TBD' }} vs {{ object.participant2|default:'TBD' }}</p>
+    <p class="meta">Турнір: {{ object.tournament.name }} | Раунд {{ object.round_number }}</p>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button class="btn" type="submit">Зберегти</button>
+    </form>
+</div>
+{% endblock %}
